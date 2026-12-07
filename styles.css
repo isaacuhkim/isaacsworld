@@ -1,0 +1,292 @@
+/* ==========================================================================
+   Design Tokens — structured for easy migration to Next.js app/globals.css
+   ========================================================================== */
+:root {
+  --viewport-height: 100svh;
+
+  --bg-outer: #09090a;
+  --bg-sheet: #0c0c0d;
+
+  --ink-primary: #ecebe6;
+  --ink-emphasis: #f7f6f1;
+  --ink-secondary: rgba(236, 235, 230, 0.72);
+  --ink-muted: rgba(236, 235, 230, 0.45);
+
+  /* Preserved from original style.css */
+  --border-frame: rgba(255, 255, 255, 0.4);
+  --border-rule: rgba(255, 255, 255, 0.22);
+
+  --font-serif: "Newsreader", "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   Base Reset
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-outer);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: var(--viewport-height);
+  background-color: var(--bg-outer);
+  color: var(--ink-primary);
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: rgba(236, 235, 230, 0.22);
+  color: var(--ink-emphasis);
+}
+
+/* ==========================================================================
+   Page Frame — carries forward original Cargo selectors & metrics
+   ========================================================================== */
+[id="L3260815864"].page {
+  min-height: var(--viewport-height);
+  display: flex;
+  flex-direction: column;
+}
+
+[id="L3260815864"] .page-layout {
+  padding: 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+[id="L3260815864"] .page-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.7rem clamp(1.25rem, 3vw, 2.25rem);
+  border-width: 0.1rem;
+  border-color: var(--border-frame);
+  border-style: solid;
+  background-color: var(--bg-sheet);
+}
+
+/* ==========================================================================
+   Rules & Typography Primitives
+   ========================================================================== */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--border-rule);
+  margin: 0;
+  width: 100%;
+}
+
+.caption {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  color: var(--ink-secondary);
+}
+
+.clock {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--ink-primary);
+}
+
+.meta-link {
+  color: var(--ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.meta-link:hover,
+.meta-link:focus-visible {
+  color: var(--ink-emphasis);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+  outline: none;
+}
+
+/* ==========================================================================
+   Header Rows (3-column, mobile-stack="false")
+   ========================================================================== */
+.site-header {
+  width: 100%;
+}
+
+.meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1rem;
+  padding: 0.65rem 0;
+  align-items: baseline;
+}
+
+.meta-col {
+  min-width: 0;
+}
+
+.meta-col--right {
+  text-align: right;
+}
+
+/* ==========================================================================
+   Hero Media — Hegel's Spiral (inverted white lines on dark sheet)
+   ========================================================================== */
+.hero-section {
+  padding: clamp(2.5rem, 6vw, 4.75rem) 0;
+}
+
+.hero-media {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  filter: invert(1) contrast(1.08);
+  mix-blend-mode: screen;
+  opacity: 0.94;
+  transition: opacity 260ms ease;
+  user-select: none;
+}
+
+.hero-media img:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Two-Column Editorial Body (gutter="1.5rem", mobile-stack="true")
+   ========================================================================== */
+.essay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 2.4vw, 2.5rem);
+  row-gap: 1.5rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) 0 clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.essay-col {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.1vw, 1.15rem);
+  line-height: 1.62;
+  letter-spacing: 0.005em;
+  color: var(--ink-primary);
+  font-optical-sizing: auto;
+  hyphens: auto;
+}
+
+.essay-col p {
+  margin: 0;
+}
+
+.essay-col p.indent {
+  text-indent: 2.2em;
+}
+
+.essay-col p.para-gap {
+  margin-top: 1.2em;
+}
+
+.essay-col em {
+  font-style: italic;
+  color: var(--ink-emphasis);
+}
+
+/* ==========================================================================
+   Numbered References / Notes (12-column grid: span 2 / span 8 / span 2)
+   ========================================================================== */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1rem;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0;
+}
+
+.notes-body {
+  grid-column: 3 / span 8;
+}
+
+.notes-list {
+  margin: 0;
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  line-height: 1.6;
+}
+
+.notes-list li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Footer / Colophon (2-column, mobile-stack="false")
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  padding-top: clamp(3.5rem, 9vw, 6.5rem);
+}
+
+.footer-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 2.4vw, 2.5rem);
+  padding: 0.75rem 0;
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  [id="L3260815864"] .page-layout {
+    padding: 0.85rem;
+  }
+
+  [id="L3260815864"] .page-content {
+    padding: 1.25rem 1rem;
+  }
+
+  .essay-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.25rem;
+  }
+
+  .notes-body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .caption {
+    font-size: 0.7rem;
+  }
+
+  .meta-row {
+    column-gap: 0.5rem;
+  }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Studio Notes — CARGO™ Demo</title>
+  <meta name="description" content="Test Studio Notes — Editorial front page." />
+
+  <!-- Editorial typography: Newsreader (serif), Inter (sans), IBM Plex Mono (clock/indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./clock.js" defer></script>
+</head>
+<body>
+  <div id="L3260815864" class="page">
+    <div class="page-layout">
+      <main class="page-content">
+        <!-- Top metadata header (mirrors Cargo mobile-stack="false" 3-column rows) -->
+        <header class="site-header" aria-label="Site header">
+          <hr class="rule" />
+
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="caption">CARGO™ Demo</span>
+            </div>
+            <div class="meta-col">
+              <span class="caption">Lorem Ipsum Dolor</span>
+            </div>
+            <div class="meta-col meta-col--right">
+              <time
+                id="digital-clock"
+                class="caption clock"
+                aria-label="Current local time"
+              >00:00:00</time>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="caption">Test Studio Notes</span>
+            </div>
+            <div class="meta-col">
+              <!-- Replace href with mailto:you@domain.com when ready -->
+              <a
+                class="caption meta-link"
+                href="https://uihyeon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Email</a>
+            </div>
+            <div class="meta-col meta-col--right">
+              <a
+                class="caption meta-link"
+                href="https://www.instagram.com/cargoworld/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >IG ↗</a>
+            </div>
+          </div>
+
+          <hr class="rule" />
+        </header>
+
+        <!-- Centered hero diagram -->
+        <section class="hero-section" aria-label="Featured diagram">
+          <figure class="hero-media">
+            <img
+              src="./media/hegelsspiral.png"
+              alt="Hegel's spiral geometric diagram"
+              width="1024"
+              height="647"
+              decoding="async"
+            />
+          </figure>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Two-column editorial essay (mirrors Cargo gutter="1.5rem" mobile-stack="true") -->
+        <section class="essay-grid" aria-label="Editorial notes">
+          <article class="essay-col">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adi piscing elit. Mauris blandit vitae mauris
+              in tincidunt. Donec posuere pharetra augue.
+              <em>Cras hendrerit eros dui, eget molestie felis tristique at</em>. Nunc feugiat
+              mollis interdum. Donec eu orci eget ex faucibus iaculis. Morbi non ligula posuere,
+              varius ex eu, dapibus metus. Praesent ac euismod tortor. Duis ornare finibus nulla,
+              vitae pellentesque metus. Phasellus laoreet lectus vel odio malesuada rutrum.
+            </p>
+            <p class="indent">
+              Morbi in convallis sapien. Integer sit amet magna leo. Mauris aliquet tempor
+              sollicitudin. Ut imperdiet nisl quis nunc eleifend ullamcorper. Sed viverra nec leo
+              sed sodales. Integer venenatis scelerisque imperdiet.
+            </p>
+          </article>
+
+          <article class="essay-col">
+            <p>
+              <em>Lorem ipsum dolor sit amet, consectetur adip iscing elit. Maecenas at vehicula
+              erat, sit amet posuere libero. Maecenas pharetra porta nulla ut elementum.</em>
+            </p>
+            <p class="para-gap">
+              Suspendisse sed ante eu massa dapibus varius ut ac nisi. Suspendisse sit amet
+              porttitor eros. Donec consectetur at purus quis semper. Aenean vestibulum ex ut eros
+              fringilla lacinia. Sed faucibus vitae ipsum a imperdiet. Phasellus quis leo sed orci
+              cursus iaculis vel at nisi. Orci varius natoque penatibus et magnis dis parturient
+              montes, nascetur ridiculus mus. Duis auctor dignissim erat, quis varius metus
+              pellentesque congue. Integer quis volutpat odio. Nullam sit amet rhoncus diam, ac
+              porttitor nisi. Morbi tristique aliquet enim, ac ultrices diam dignissim nec.
+            </p>
+            <p class="indent">
+              Maecenas mauris ante, sodales vulputate nibh quis, mattis pharetra mauris. Morbi
+              bibendum vulputate tortor, a venenatis elit facilisis in.
+              <em>Mauris ac ullamcorper sem. Ut mollis suscipit ullamcorper. Quisque metus mi,
+              luctus vel erat eget, fringilla semper leo</em>. Donec vulputate purus eget eros
+              blandit luctus. Phasellus vitae erat viverra, pharetra nisl nec, accumsan nibh.
+              Interdum et malesuada fames ac ante ipsum primis in faucibus.
+            </p>
+            <p class="para-gap">
+              Mauris finibus interdum semper. Nam a augue quis libero blandit ultricies vitae at
+              leo. Mauris mi lacus, placerat sed convallis sed, elementum consequat magna. Aenean
+              quis eros sed nisi cursus tempus.
+            </p>
+            <p class="para-gap">
+              <em>Sollicitudin fringilla diam.</em>
+            </p>
+          </article>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Centered 8-of-12 numbered notes / index (mirrors Cargo span="2 / 8 / 2") -->
+        <section class="notes-grid" aria-label="Numbered references">
+          <div class="notes-body">
+            <ol class="notes-list caption">
+              <li>Morbi eu bibendum justo. Aliquam erat volutpat.</li>
+              <li>
+                Fusce pretium tempus lacus in posuere. Aenean fringilla, elit eu tempor sodales,
+                ligula dolor dignissim sem, id tempor ipsum tellus ac neque.
+              </li>
+              <li>
+                Dui ut dignissim consectetur, lectus lacus luctus urna, vitae aliquam erat diam eu
+                purus
+              </li>
+              <li>Nulla auctor, dui ut dignissim consectetur</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Colophon / Footer (mirrors Cargo mobile-stack="false" 2-column footer) -->
+        <footer class="site-footer">
+          <div class="footer-row">
+            <div class="footer-col">
+              <span class="caption">Cargo Demo Template</span>
+            </div>
+            <div class="footer-col">
+              <span class="caption">© Lorem Ipsum Dolor Sit Amet</span>
+            </div>
+          </div>
+          <hr class="rule" />
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
