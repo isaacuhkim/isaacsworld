@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Isaac Kim</title>
+  <meta name="description" content="About Isaac Kim — personal background and technical stack." />
+
+  <!-- Editorial typography: Newsreader (serif), Inter (sans), IBM Plex Mono (clock/indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./clock.js" defer></script>
+</head>
+<body>
+  <div id="L3260815864" class="page">
+    <div class="page-layout">
+      <main class="page-content">
+        <!-- Shared site header (exact 3-column Cargo grid) -->
+        <header class="site-header" aria-label="Site header">
+          <hr class="rule" />
+
+          <div class="meta-row meta-row--masthead">
+            <div class="meta-col">
+              <div class="site-name">
+                <a class="site-name-link" href="./index.html">Isaac Kim</a>
+              </div>
+            </div>
+            <div class="meta-col">
+              <span class="caption">Thought Projects Life</span>
+            </div>
+            <div class="meta-col meta-col--right">
+              <time
+                id="digital-clock"
+                class="caption clock"
+                aria-label="Current local time"
+              >00:00:00</time>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="caption meta-label">Contact Infos</span>
+            </div>
+            <div class="meta-col">
+              <a
+                class="caption meta-link"
+                href="mailto:uihyeon.kim03@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Email</a>
+            </div>
+            <div class="meta-col meta-col--right">
+              <a
+                class="caption meta-link"
+                href="https://www.instagram.com/isaac.kim03/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >IG ↗</a>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <nav class="meta-row" aria-label="Pages">
+            <div class="meta-col">
+              <span class="caption meta-label">Pages</span>
+            </div>
+            <div class="meta-col">
+              <a class="caption meta-link meta-link--active" href="./about.html" aria-current="page">About Me</a>
+            </div>
+            <div class="meta-col meta-col--right">
+              <a class="caption meta-link" href="#page-2">Page 2</a>
+            </div>
+          </nav>
+
+          <hr class="rule" />
+        </header>
+
+        <!-- Centered display title band (from template screenshot) -->
+        <section class="display-hero" aria-label="Page title">
+          <h1 class="display-title">About Me</h1>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Two-column layout: Personal Background (left) + Tech Stacks (right) -->
+        <section class="essay-grid about-grid" aria-label="Personal background and tech stack">
+          <!-- Left column: Personal Background -->
+          <article class="essay-col">
+            <h2 class="section-eyebrow">Personal Background</h2>
+            <p>
+              I'm Isaac Kim, a developer and writer interested in the intersection of
+              software engineering, philosophy, and thoughtful digital tools.
+              <em>Replace this opening paragraph with your story</em>—where you're from,
+              what led you into building things, and the questions that keep your
+              attention.
+            </p>
+            <p class="indent">
+              Outside of writing code, I spend time reading, taking notes, and working
+              through independent projects that sit somewhere between technical craft and
+              personal reflection. Add details here about your education, formative
+              experiences, or what you're currently focused on.
+            </p>
+
+            <dl class="profile-facts">
+              <div class="profile-fact">
+                <dt class="caption meta-label">Based In</dt>
+                <dd class="caption profile-fact-val">City, Country</dd>
+              </div>
+              <div class="profile-fact">
+                <dt class="caption meta-label">Education</dt>
+                <dd class="caption profile-fact-val">Degree / Institution</dd>
+              </div>
+              <div class="profile-fact">
+                <dt class="caption meta-label">Focus</dt>
+                <dd class="caption profile-fact-val">Full-Stack Web, Systems, Writing</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Right column: Tech Stacks & Engineering Approach -->
+          <article class="essay-col">
+            <h2 class="section-eyebrow">Tech Stack</h2>
+            <p>
+              <em>Tools I reach for to build fast, durable web applications and small
+              personal systems—favoring clarity and longevity over unnecessary
+              complexity.</em>
+            </p>
+
+            <div class="stack-groups">
+              <div class="stack-group">
+                <h3 class="stack-category">Languages</h3>
+                <p class="stack-items">
+                  TypeScript, JavaScript, Python, SQL, HTML, CSS
+                </p>
+              </div>
+
+              <div class="stack-group">
+                <h3 class="stack-category">Frontend</h3>
+                <p class="stack-items">
+                  Next.js, React, Tailwind CSS, Semantic HTML, Responsive Editorial Grids
+                </p>
+              </div>
+
+              <div class="stack-group">
+                <h3 class="stack-category">Backend &amp; Data</h3>
+                <p class="stack-items">
+                  Node.js, PostgreSQL, REST APIs, Prisma / Drizzle, Server-Side Rendering
+                </p>
+              </div>
+
+              <div class="stack-group">
+                <h3 class="stack-category">Infrastructure &amp; Workflow</h3>
+                <p class="stack-items">
+                  Vercel, Git &amp; GitHub, Docker, Linux / macOS, CLI Tooling
+                </p>
+              </div>
+            </div>
+
+            <p class="para-gap">
+              Currently refining this site as a standalone editorial prototype before
+              migrating it into a Next.js App Router deployment on Vercel.
+            </p>
+            <p class="para-gap">
+              <em>Always open to thoughtful conversations and collaborations.</em>
+            </p>
+          </article>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Centered 8-of-12 numbered timeline / background notes -->
+        <section class="notes-grid" aria-label="Background notes">
+          <div class="notes-body">
+            <h2 class="section-eyebrow section-eyebrow--centered-list">Notes &amp; Timeline</h2>
+            <ol class="notes-list caption">
+              <li>2026 — Building this personal site and archive of notes, essays, and projects.</li>
+              <li>2025 — Placeholder milestone: add a role, research project, or highlight here.</li>
+              <li>2024 — Placeholder milestone: education, internship, or independent work.</li>
+              <li>Earlier — Foundations in programming, mathematics, and philosophy.</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Shared colophon footer -->
+        <footer class="site-footer">
+          <div class="footer-row">
+            <div class="footer-col">
+              <a class="caption meta-link" href="./index.html">← Back to Front Page</a>
+            </div>
+            <div class="footer-col">
+              <span class="caption">© Isaac Kim</span>
+            </div>
+          </div>
+          <hr class="rule" />
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
