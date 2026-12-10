@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Film / Book — Isaac Kim</title>
+  <meta name="description" content="Movies and books archive and notes by Isaac Kim." />
+
+  <!-- Editorial typography: Newsreader (serif), Inter (sans), IBM Plex Mono (clock/indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./clock.js" defer></script>
+  <script src="./data/movies-books.js" defer></script>
+  <script src="./movies-books.js" defer></script>
+</head>
+<body>
+  <div id="L3260815864" class="page">
+    <div class="page-layout">
+      <main class="page-content">
+        <!-- Shared site header (exact 3-column Cargo grid) -->
+        <header class="site-header" aria-label="Site header">
+          <hr class="rule" />
+
+          <div class="meta-row meta-row--masthead">
+            <div class="meta-col">
+              <div class="site-name">
+                <a class="site-name-link" href="./index.html">Isaac Kim</a>
+              </div>
+            </div>
+            <div class="meta-col">
+              <span class="caption">Thought Projects Life</span>
+            </div>
+            <div class="meta-col meta-col--right">
+              <time
+                id="digital-clock"
+                class="caption clock"
+                aria-label="Current local time"
+              >00:00:00</time>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="caption meta-label">Contact Infos</span>
+            </div>
+            <div class="meta-col">
+              <a
+                class="caption meta-link"
+                href="mailto:uihyeon.kim03@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Email</a>
+            </div>
+            <div class="meta-col meta-col--right">
+              <a
+                class="caption meta-link"
+                href="https://www.instagram.com/isaac.kim03/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >IG ↗</a>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <nav class="meta-row meta-row--nav" aria-label="Pages">
+            <div class="meta-col">
+              <span class="caption meta-label">Pages</span>
+            </div>
+            <div class="meta-col meta-col--span2 nav-tabs">
+              <a class="caption meta-link" href="./about.html">About Me</a>
+              <a class="caption meta-link" href="./projects.html">Projects</a>
+              <a class="caption meta-link" href="./blog.html">Thoughts</a>
+              <a class="caption meta-link meta-link--active" href="./movies-books.html" aria-current="page">Film / Book</a>
+            </div>
+          </nav>
+
+          <hr class="rule" />
+        </header>
+
+        <!-- Centered display title band -->
+        <section class="display-hero" aria-label="Page title">
+          <h1 class="display-title">Film / Book</h1>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Quiet text-only filter bar (All / Films / Books) -->
+        <div class="filter-bar" role="group" aria-label="Filter by medium">
+          <span class="caption meta-label">Filter</span>
+          <div class="filter-options">
+            <button
+              type="button"
+              class="caption meta-link filter-btn meta-link--active"
+              data-media-filter="all"
+              aria-pressed="true"
+            >All</button>
+            <button
+              type="button"
+              class="caption meta-link filter-btn"
+              data-media-filter="film"
+              aria-pressed="false"
+            >Films</button>
+            <button
+              type="button"
+              class="caption meta-link filter-btn"
+              data-media-filter="book"
+              aria-pressed="false"
+            >Books</button>
+          </div>
+        </div>
+
+        <hr class="rule" />
+
+        <!-- Dynamic movie & book entries populated from data/movies-books.js -->
+        <section id="media-log-list" class="projects-list" aria-label="Movies and books archive">
+          <noscript>
+            <p class="caption projects-empty">
+              Enable JavaScript to view the entries from data/movies-books.js.
+            </p>
+          </noscript>
+        </section>
+
+        <!-- Shared colophon footer -->
+        <footer class="site-footer">
+          <div class="footer-row">
+            <div class="footer-col">
+              <a class="caption meta-link" href="./index.html">← Back to Front Page</a>
+            </div>
+            <div class="footer-col">
+              <span class="caption">© Isaac Kim</span>
+            </div>
+          </div>
+          <hr class="rule" />
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
