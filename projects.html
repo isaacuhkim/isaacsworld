@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Isaac Kim</title>
+  <meta name="description" content="Selected software and editorial projects by Isaac Kim." />
+
+  <!-- Editorial typography: Newsreader (serif), Inter (sans), IBM Plex Mono (clock/indices) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./clock.js" defer></script>
+  <script src="./data/projects.js" defer></script>
+  <script src="./projects.js" defer></script>
+</head>
+<body>
+  <div id="L3260815864" class="page">
+    <div class="page-layout">
+      <main class="page-content">
+        <!-- Shared site header (exact 3-column Cargo grid) -->
+        <header class="site-header" aria-label="Site header">
+          <hr class="rule" />
+
+          <div class="meta-row meta-row--masthead">
+            <div class="meta-col">
+              <div class="site-name">
+                <a class="site-name-link" href="./index.html">Isaac Kim</a>
+              </div>
+            </div>
+            <div class="meta-col">
+              <span class="caption">Thought Projects Life</span>
+            </div>
+            <div class="meta-col meta-col--right">
+              <time
+                id="digital-clock"
+                class="caption clock"
+                aria-label="Current local time"
+              >00:00:00</time>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="meta-row">
+            <div class="meta-col">
+              <span class="caption meta-label">Contact Infos</span>
+            </div>
+            <div class="meta-col">
+              <a
+                class="caption meta-link"
+                href="mailto:uihyeon.kim03@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Email</a>
+            </div>
+            <div class="meta-col meta-col--right">
+              <a
+                class="caption meta-link"
+                href="https://www.instagram.com/isaac.kim03/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >IG ↗</a>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <nav class="meta-row meta-row--nav" aria-label="Pages">
+            <div class="meta-col">
+              <span class="caption meta-label">Pages</span>
+            </div>
+            <div class="meta-col meta-col--span2 nav-tabs">
+              <a class="caption meta-link" href="./about.html">About Me</a>
+              <a class="caption meta-link meta-link--active" href="./projects.html" aria-current="page">Projects</a>
+              <a class="caption meta-link" href="#blog-thoughts">Blog / Thoughts</a>
+              <a class="caption meta-link" href="#movie-book">Movie / Book</a>
+            </div>
+          </nav>
+
+          <hr class="rule" />
+        </header>
+
+        <!-- Centered display title band (mirrors media/sample2.png) -->
+        <section class="display-hero" aria-label="Page title">
+          <h1 class="display-title">Projects</h1>
+        </section>
+
+        <hr class="rule" />
+
+        <!-- Dynamic project entries populated from data/projects.js -->
+        <section id="projects-list" class="projects-list" aria-label="Project archive">
+          <noscript>
+            <p class="caption projects-empty">
+              Enable JavaScript to view the project entries from data/projects.js.
+            </p>
+          </noscript>
+        </section>
+
+        <!-- Shared colophon footer -->
+        <footer class="site-footer">
+          <div class="footer-row">
+            <div class="footer-col">
+              <a class="caption meta-link" href="./index.html">← Back to Front Page</a>
+            </div>
+            <div class="footer-col">
+              <span class="caption">© Isaac Kim</span>
+            </div>
+          </div>
+          <hr class="rule" />
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
