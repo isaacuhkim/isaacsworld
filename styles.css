@@ -283,6 +283,27 @@ body {
   color: var(--ink-primary);
 }
 
+.profile-fact-highlight {
+  display: block;
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  color: var(--ink-emphasis);
+}
+
+.profile-fact-highlight--spaced {
+  margin-top: 0.55rem;
+}
+
+.profile-fact-sub {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--ink-secondary);
+}
+
 .stack-groups {
   margin-top: 1.5rem;
   border-top: 1px solid var(--border-rule);
@@ -748,6 +769,11 @@ body {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-muted);
+}
+
+.notes-list strong {
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 /* ==========================================================================
