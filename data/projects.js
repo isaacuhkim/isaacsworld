@@ -10,7 +10,7 @@
  *   id: "project-slug",
  *   title: "Project Title",
  *   year: "2026",
- *   status: "In Progress", // optional: "Shipped", "In Progress", "Archive"
+ *   status: "Shipped", // optional: "Shipped", "In Progress", "Archive"
  *   image: "./media/projects/example.png", // optional: omit or leave "" for editorial placeholder
  *   imageAlt: "Short description of the project image",
  *   caption: "Figure caption · 2026", // optional: shown beneath the image
@@ -31,42 +31,103 @@
 
 window.PROJECTS = [
   {
-    id: "personal-editorial-site",
-    title: "Personal Editorial Site & Notes",
-    year: "2026",
-    status: "In Progress",
-    image: "./media/hegelsspiral.png",
-    imageAlt: "Hegel's spiral geometric diagram rendered in white linework on dark canvas",
-    caption: "Fig. 01 — Editorial front page study, 2026",
-    invertImage: true,
-    stack: ["HTML", "CSS", "JavaScript", "Next.js (Planned)", "Vercel"],
-    lead: "A minimal dark editorial home for writing, personal projects, and archival lists—modeled on Swiss typographic grids and designed for quiet longevity.",
+    id: "cleanbucket",
+    title: "CleanBucket",
+    year: "2025",
+    status: "iOS App",
+    image: "",
+    imageAlt: "",
+    caption: "Fig. 01 — CleanBucket iOS app · 2025",
+    invertImage: false,
+    stack: ["SwiftUI", "Swift", "Python", "Fetch.ai", "Cloudflare", "MongoDB"],
+    lead: "An interactive iOS application that makes recycling social by letting users share, discover, and rate short recycling videos.",
     paragraphs: [
-      "Built first as a zero-dependency standalone prototype with a custom Node.js live-reload script so layout, pacing, and typography can be refined quickly before moving to Next.js App Router on Vercel.",
-      "Every page shares a strict three-column hairline masthead, tabular 24-hour clock, and Newsreader/Inter/IBM Plex Mono type hierarchy. Project entries are driven from a single structured data file so new work can be added without duplicating markup."
+      "Built in Swift and SwiftUI with a Python and MongoDB backend, CleanBucket turns everyday recycling habits into a lightweight community feed where users post clips and engage with one another's efforts.",
+      "Integrated AI models running on Cloudflare for automated video analysis, ranking, and personalized recommendations, alongside Fetch.ai agents that generate automated comments and sustain community engagement."
     ],
     links: [
-      { label: "Front Page ↗", href: "./index.html" }
+      { label: "GitHub ↗", href: "https://github.com/isaacuhkim/CleanBucket" }
     ],
     featured: true
   },
   {
-    id: "project-two-placeholder",
-    title: "Project Two (Placeholder)",
+    id: "t4sg-ballet-books",
+    title: "Ballet & Books",
     year: "2025",
-    status: "Archive",
+    status: "Tech for Social Good",
     image: "",
     imageAlt: "",
-    caption: "Fig. 02 — Add a screenshot in ./media/projects/ when ready",
+    caption: "Fig. 02 — Ballet & Books platform (U-M Tech for Social Good) · 2025",
     invertImage: false,
-    stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
-    lead: "Replace this entry in data/projects.js with one of your projects—its motivation, key design decisions, and what you learned while building it.",
+    stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "GraphQL", "AWS EC2"],
+    lead: "A web platform built with University of Michigan's Tech for Social Good for Ballet & Books, a nonprofit combining literacy mentorship with dance education.",
     paragraphs: [
-      "Projects without an image path automatically display a framed typographic placeholder on the left so you can draft write-ups first and drop in screenshots or diagrams later.",
-      "Each subsequent paragraph in the paragraphs array automatically picks up the book-style indent from the editorial template, keeping longer technical notes comfortable to read."
+      "Developed on a TypeScript, Next.js, Tailwind CSS, and GraphQL codebase to support program operations and community access for chapters and volunteers.",
+      "Led the migration of Ballet & Books' cloud infrastructure from Firebase to AWS EC2, giving the engineering team greater deployment flexibility, clearer operational control, and room to scale."
     ],
     links: [
-      { label: "GitHub ↗", href: "https://github.com/" }
+      { label: "GitHub ↗", href: "https://github.com/isaacuhkim/T4SG-BalletBooks" }
+    ],
+    featured: true
+  },
+  {
+    id: "washtenaw-welcome",
+    title: "WashtenawWelcome",
+    year: "2023–2024",
+    status: "Tech for Social Good",
+    image: "",
+    imageAlt: "",
+    caption: "Fig. 03 — WashtenawWelcome resource hub · 2023–2024",
+    invertImage: false,
+    stack: ["React", "HTML", "CSS", "JavaScript", "WCAG Accessibility"],
+    lead: "A central resource hub for local immigrant families, international, out-of-state, and first-generation students navigating life in Washtenaw County.",
+    paragraphs: [
+      "Consolidates essential local information—including Ann Arbor transit and M-bus routes, grocery access, campus and community events, and international center resources—into one straightforward portal.",
+      "Re-architected the frontend into reusable React components with responsive, mobile-first layouts and WCAG-compliant accessibility so residents can navigate critical services reliably on any device."
+    ],
+    links: [
+      { label: "Live ↗", href: "https://mandyschen.github.io/WashtenawWelcome/" },
+      { label: "GitHub ↗", href: "https://github.com/mandyschen/WashtenawWelcome" }
+    ],
+    featured: true
+  },
+  {
+    id: "plain",
+    title: "plain",
+    year: "2025",
+    status: "Desktop App",
+    image: "",
+    imageAlt: "",
+    caption: "Fig. 04 — plain 3D aircraft sizing desktop tool · 2025",
+    invertImage: false,
+    stack: ["Electron", "Three.js", "JavaScript", "MATLAB", "Python", "Tailwind CSS"],
+    lead: "A desktop aircraft sizing and 3D visualization app wrapping University of Michigan's FAST (Future Aircraft Sizing Tool) in an interactive Electron and Three.js interface.",
+    paragraphs: [
+      "Built collaboratively to bring parametric sizing models for conventional and electrified aircraft (based on the AIAA SciTech 2025 FAST framework) out of raw scripts and into a visual desktop environment.",
+      "Pairs a MATLAB and Python computation pipeline with a Vite, Tailwind CSS, and Three.js GLTF viewer for inspecting 3D aircraft configurations such as the Antonov An-178 and twin-turboprop STOL utility aircraft."
+    ],
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/hawonc/plain" }
+    ],
+    featured: false
+  },
+  {
+    id: "unsicher",
+    title: "Unsicher",
+    year: "2024",
+    status: "SpartanHack",
+    image: "",
+    imageAlt: "",
+    caption: "Fig. 05 — Unsicher counterparty safety check · 2024",
+    invertImage: false,
+    stack: ["Node.js", "JavaScript", "Python", "OpenAI API", "Google Cloud", "SQL", "HTML/CSS"],
+    lead: "A web application built at SpartanHack to help people vet online counterparties—such as marketplace buyers and sellers—before meeting or transacting.",
+    paragraphs: [
+      "Generates a shareable verification link that captures IP-based location signals and flags discrepancies against the location or details claimed by the counterparty, paired with an OpenAI API integration that summarizes each interaction into a risk level with a plain-language explanation.",
+      "Implemented link generation, authentication, and custom location inputs in Node.js, then collaborated with Michigan State developers to deploy on Google Cloud and tune risk thresholds through record analysis in Python."
+    ],
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/hawonc/Unsicher" }
     ],
     featured: false
   }
