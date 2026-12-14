@@ -8,7 +8,12 @@
   const navEl = document.getElementById("post-pager");
   if (!articleEl) return;
 
-  const posts = Array.isArray(window.POSTS) ? window.POSTS : [];
+  const posts =
+    typeof window.getOrderedPosts === "function"
+      ? window.getOrderedPosts()
+      : Array.isArray(window.POSTS)
+        ? window.POSTS
+        : [];
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get("id");
 
@@ -35,7 +40,7 @@
     const back = document.createElement("a");
     back.className = "caption meta-link";
     back.href = "./blog.html";
-    back.textContent = "← Return to Blog / Thoughts";
+    back.textContent = "← Return to Thoughts";
 
     missing.appendChild(h1);
     missing.appendChild(p);
@@ -46,6 +51,15 @@
 
   const post = posts[postIndex];
   document.title = `${post.title} — Isaac Kim`;
+
+  function splitParagraphs(rawText) {
+    if (typeof rawText !== "string") return [];
+    return rawText
+      .trim()
+      .split(/\r?\n\s*\r?\n+/)
+      .map((para) => para.replace(/\s*\r?\n\s*/g, " ").trim())
+      .filter(Boolean);
+  }
 
   /**
    * Safely parses *italic* spans into DOM text and <em> nodes (no innerHTML).
@@ -81,7 +95,10 @@
   title.textContent = post.title;
   header.appendChild(title);
 
-  const subtitleParts = [post.subtitle, post.date].filter(Boolean);
+  const fallbackNum = String(posts.length - postIndex).padStart(2, "0");
+  const resolvedSubtitle =
+    post.resolvedSubtitle || post.subtitle || `Studio Notes ${fallbackNum}`;
+  const subtitleParts = [resolvedSubtitle, post.date].filter(Boolean);
   if (subtitleParts.length > 0) {
     const subtitle = document.createElement("p");
     subtitle.className = "post-subtitle";
@@ -102,32 +119,42 @@
   const body = document.createElement("div");
   body.className = "post-body";
 
-  const blocks = Array.isArray(post.body) ? post.body : [];
+  const blocks = Array.isArray(post.body)
+    ? post.body
+    : typeof post.body === "string"
+      ? [post.body]
+      : [];
   let paragraphSeenInRun = false;
   let figureCounter = 0;
 
   blocks.forEach((block) => {
     if (typeof block === "string") {
-      const p = document.createElement("p");
-      if (paragraphSeenInRun) {
-        p.className = "indent";
-      }
-      appendFormattedText(p, block);
-      body.appendChild(p);
-      paragraphSeenInRun = true;
+      splitParagraphs(block).forEach((paraText) => {
+        const p = document.createElement("p");
+        if (paragraphSeenInRun) {
+          p.className = "indent";
+        }
+        appendFormattedText(p, paraText);
+        body.appendChild(p);
+        paragraphSeenInRun = true;
+      });
       return;
     }
 
     if (!block || typeof block !== "object") return;
 
     if (block.type === "paragraph") {
-      const p = document.createElement("p");
-      const shouldIndent =
-        typeof block.indent === "boolean" ? block.indent : paragraphSeenInRun;
-      if (shouldIndent) p.className = "indent";
-      appendFormattedText(p, block.text);
-      body.appendChild(p);
-      paragraphSeenInRun = true;
+      splitParagraphs(block.text).forEach((paraText, idx) => {
+        const p = document.createElement("p");
+        const shouldIndent =
+          idx === 0 && typeof block.indent === "boolean"
+            ? block.indent
+            : paragraphSeenInRun;
+        if (shouldIndent) p.className = "indent";
+        appendFormattedText(p, paraText);
+        body.appendChild(p);
+        paragraphSeenInRun = true;
+      });
       return;
     }
 

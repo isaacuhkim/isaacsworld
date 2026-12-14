@@ -6,7 +6,12 @@
   const container = document.getElementById("blog-list");
   if (!container) return;
 
-  const posts = Array.isArray(window.POSTS) ? window.POSTS : [];
+  const posts =
+    typeof window.getOrderedPosts === "function"
+      ? window.getOrderedPosts()
+      : Array.isArray(window.POSTS)
+        ? window.POSTS
+        : [];
 
   if (posts.length === 0) {
     const empty = document.createElement("p");
@@ -14,6 +19,10 @@
     empty.textContent = "No posts published yet. Add entries in data/posts.js.";
     container.appendChild(empty);
     return;
+  }
+
+  function cleanProse(raw) {
+    return String(raw || "").replace(/\s*\r?\n\s*/g, " ").trim();
   }
 
   const fragment = document.createDocumentFragment();
@@ -25,7 +34,8 @@
       fragment.appendChild(divider);
     }
 
-    const num = String(index + 1).padStart(2, "0");
+    const num = post.noteNumber || String(posts.length - index).padStart(2, "0");
+    const subtitleText = post.resolvedSubtitle || post.subtitle || `Studio Notes ${num}`;
     const postHref = `./post.html?id=${encodeURIComponent(post.id || String(index))}`;
     const figCount = Array.isArray(post.body)
       ? post.body.filter((block) => block && typeof block === "object" && block.type === "figure").length
@@ -44,10 +54,10 @@
     indexDate.textContent = [num, post.date].filter(Boolean).join(" · ");
     metaCol.appendChild(indexDate);
 
-    if (post.subtitle || post.category) {
+    if (subtitleText || post.category) {
       const sub = document.createElement("div");
       sub.className = "caption meta-label blog-meta-sub";
-      sub.textContent = [post.category, post.subtitle].filter(Boolean).join(" — ");
+      sub.textContent = [post.category, subtitleText].filter(Boolean).join(" — ");
       metaCol.appendChild(sub);
     }
 
@@ -84,7 +94,7 @@
       const excerpt = document.createElement("p");
       excerpt.className = "blog-excerpt";
       const em = document.createElement("em");
-      em.textContent = post.excerpt;
+      em.textContent = cleanProse(post.excerpt);
       excerpt.appendChild(em);
       contentCol.appendChild(excerpt);
     }
@@ -92,7 +102,7 @@
     if (post.preview) {
       const preview = document.createElement("p");
       preview.className = "para-gap blog-preview";
-      preview.textContent = post.preview;
+      preview.textContent = cleanProse(post.preview);
       contentCol.appendChild(preview);
     }
 

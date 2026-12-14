@@ -11,6 +11,43 @@
   const allEntries = Array.isArray(window.MOVIES_BOOKS) ? window.MOVIES_BOOKS : [];
   let activeFilter = "all";
 
+  /**
+   * Splits a single multi-line template string (or an array of strings) into
+   * clean paragraphs separated by blank lines, collapsing soft line-wraps.
+   */
+  function splitParagraphs(input) {
+    const chunks = Array.isArray(input) ? input : typeof input === "string" ? [input] : [];
+    const result = [];
+    chunks.forEach((chunk) => {
+      if (typeof chunk !== "string") return;
+      chunk
+        .trim()
+        .split(/\r?\n\s*\r?\n+/)
+        .forEach((para) => {
+          const cleaned = para.replace(/\s*\r?\n\s*/g, " ").trim();
+          if (cleaned) result.push(cleaned);
+        });
+    });
+    return result;
+  }
+
+  /**
+   * Safely parses *italic* spans into DOM text and <em> nodes (no innerHTML).
+   */
+  function appendFormattedText(parent, rawText) {
+    const parts = String(rawText || "").split(/(\*[^*]+\*)/g);
+    parts.forEach((part) => {
+      if (!part) return;
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        const em = document.createElement("em");
+        em.textContent = part.slice(1, -1);
+        parent.appendChild(em);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function renderEntries(filter) {
     container.textContent = "";
 
@@ -168,24 +205,23 @@
 
       bodyCol.appendChild(header);
 
-      if (entry.lead) {
+      const leadParagraphs = splitParagraphs(entry.lead);
+      leadParagraphs.forEach((text, lIndex) => {
         const leadP = document.createElement("p");
-        leadP.className = "project-lead";
+        leadP.className = lIndex === 0 ? "project-lead" : "project-lead para-gap";
         const em = document.createElement("em");
-        em.textContent = entry.lead;
+        em.textContent = text;
         leadP.appendChild(em);
         bodyCol.appendChild(leadP);
-      }
+      });
 
-      if (Array.isArray(entry.paragraphs)) {
-        entry.paragraphs.forEach((text, pIndex) => {
-          if (!text) return;
-          const p = document.createElement("p");
-          p.className = pIndex === 0 ? "para-gap" : "indent";
-          p.textContent = text;
-          bodyCol.appendChild(p);
-        });
-      }
+      const bodyParagraphs = splitParagraphs(entry.paragraphs);
+      bodyParagraphs.forEach((text, pIndex) => {
+        const p = document.createElement("p");
+        p.className = pIndex === 0 ? "para-gap" : "indent";
+        appendFormattedText(p, text);
+        bodyCol.appendChild(p);
+      });
 
       article.appendChild(mediaCol);
       article.appendChild(bodyCol);

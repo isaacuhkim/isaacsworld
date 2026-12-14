@@ -16,11 +16,14 @@
  *   caption: "Figure caption · 2026", // optional: shown beneath the image
  *   invertImage: false, // set true for black-on-white line drawings
  *   stack: ["Next.js", "TypeScript", "PostgreSQL"],
- *   lead: "Opening italic summary paragraph explaining what this project is and why it exists.",
- *   paragraphs: [
- *     "First body paragraph describing the problem, architecture, or motivation.",
- *     "Second body paragraph (automatically rendered with a book-style first-line indent)."
- *   ],
+ *   lead: `
+ *     Opening italic summary paragraph explaining what this project is and why it exists.
+ *   `,
+ *   paragraphs: `
+ *     First body paragraph describing the problem, architecture, or motivation.
+ *
+ *     Second body paragraph (blank line starts a new paragraph with automatic indent).
+ *   `,
  *   links: [
  *     { label: "Live ↗", href: "https://example.com" },
  *     { label: "GitHub ↗", href: "https://github.com/username/repo" }
