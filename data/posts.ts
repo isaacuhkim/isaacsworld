@@ -1,35 +1,31 @@
 /**
- * Blog & Thoughts Data Source
+ * Thoughts / Blog Data Source
  * ---------------------------
- * Manually edit this array to publish, reorder, or update posts.
- * Each post renders as a text-only entry on blog.html and opens in
- * the sample3.png essay layout at post.html?id=<post.id>.
- *
- * When migrating to Next.js later, move this file to `data/posts.ts`
- * (or individual MDX files) and map `post.id` to `/blog/[id]`.
+ * Edit this file to publish, reorder, or update essays and notes.
+ * Each post renders as a text-only entry on /thoughts and opens at /thoughts/[id].
  *
  * INLINE FORMATTING:
  *   Wrap phrases in *asterisks* inside any paragraph string for italics.
  *
  * BODY FORMAT:
- *   - For text-only posts, `body` can be a single multi-line backtick string `...`
+ *   - For text-only posts, `body` can be a single multi-line backtick string (`...`)
  *     with blank lines separating paragraphs.
  *   - To mix figures into a post, use an array of backtick strings and figure objects:
  *       {
  *         type: "figure",
- *         src: "./media/hegelsspiral.png", // omit or "" for framed placeholder
+ *         src: "/media/hegelsspiral.png",
  *         alt: "Description",
  *         caption: "Fig. 01 — Caption text",
- *         invert: true // true for black-on-white diagrams
+ *         invert: true
  *       }
  *
  * COPY-PASTE TEMPLATE FOR A NEW POST:
  * {
  *   id: "my-post-slug",
  *   title: "Post Title",
- *   kicker: "THOUGHTS",     // optional uppercase display header in post.html
- *   date: "2026-12-15",     // YYYY-MM-DD — posts auto-sort newest first & auto-number ("Studio Notes 03", ...)
- *   category: "Thought",    // e.g. "Thought", "Essay", "Note"
+ *   kicker: "THOUGHTS",
+ *   date: "2026-12-15", // YYYY-MM-DD — auto-sorts newest first & auto-numbers ("Studio Notes 02", ...)
+ *   category: "Thought",
  *   tags: ["Topic A", "Topic B"],
  *   excerpt: `Short italic summary shown on the Thoughts index.`,
  *   preview: `Brief preview paragraph for the index page.`,
@@ -38,11 +34,11 @@
  *     `
  *     Opening paragraph with *italic emphasis* where needed.
  *
- *     Second paragraph just starts after a blank line—no extra quotes needed.
+ *     Second paragraph starts after a blank line—no extra quotes needed.
  *     `,
  *     {
  *       type: "figure",
- *       src: "./media/example.png",
+ *       src: "/media/example.png",
  *       alt: "Figure description",
  *       caption: "Fig. 01 — Optional figure caption",
  *       invert: false
@@ -54,10 +50,44 @@
  * }
  */
 
-// Set to `false` when you're ready to un-vault the Thoughts page & individual posts.
-window.THOUGHTS_VAULTED = true;
+export interface PostParagraphBlock {
+  type: "paragraph";
+  text: string;
+  indent?: boolean;
+}
 
-window.POSTS = [
+export interface PostFigureBlock {
+  type: "figure";
+  src?: string;
+  alt?: string;
+  caption?: string;
+  invert?: boolean;
+}
+
+export type PostBodyBlock = string | PostParagraphBlock | PostFigureBlock;
+
+export interface Post {
+  id: string;
+  title: string;
+  kicker?: string;
+  subtitle?: string;
+  date: string;
+  category?: string;
+  tags?: string[];
+  excerpt?: string;
+  preview?: string;
+  body: string | PostBodyBlock[];
+}
+
+export interface OrderedPost extends Post {
+  noteNumber: string;
+  resolvedSubtitle: string;
+}
+
+// Set to `false` when you're ready to un-vault /thoughts and individual posts.
+export const THOUGHTS_VAULTED = true;
+
+export const POSTS: Post[] = [
   {
     id: "on-cognition-and-the-spiral",
     title: "On Cognition and the Spiral",
@@ -90,10 +120,10 @@ window.POSTS = [
       `,
       {
         type: "figure",
-        src: "./media/hegelsspiral.png",
+        src: "/media/hegelsspiral.png",
         alt: "Hegel's spiral geometric diagram",
         caption: "Fig. 01 — Dialectical spiral diagram, inverted line study",
-        invert: true
+        invert: true,
       },
       `
       *Suspendisse sed ante eu massa dapibus varius ut ac nisi.* Suspendisse sit amet porttitor
@@ -101,34 +131,41 @@ window.POSTS = [
       lacinia. Sed faucibus vitae ipsum a imperdiet. Phasellus quis leo sed orci cursus iaculis
       vel at nisi.
 
-      Replace these placeholder paragraphs in data/posts.js with your own writing. Any phrase
+      Replace these placeholder paragraphs in data/posts.ts with your own writing. Any phrase
       wrapped in *single asterisks* renders cleanly in editorial italics, and you can insert
       figure blocks anywhere in the essay.
-      `
-    ]
-  }
+      `,
+    ],
+  },
 ];
 
 /**
  * Returns posts sorted newest-first by `date` (YYYY-MM-DD), with automatic
  * chronological numbering where oldest = 01 and newest = N ("Studio Notes N").
  */
-window.getOrderedPosts = function getOrderedPosts() {
-  const raw = Array.isArray(window.POSTS) ? window.POSTS.filter(Boolean) : [];
-  const sorted = raw
-    .map((post, originalIndex) => ({ post, originalIndex }))
-    .sort((a, b) => {
-      const dateA = String(a.post.date || "");
-      const dateB = String(b.post.date || "");
+export function getOrderedPosts(): OrderedPost[] {
+  const sorted = POSTS.map((post, originalIndex) => ({ post, originalIndex })).sort(
+    (a, b) => {
+      const dateA = a.post.date || "";
+      const dateB = b.post.date || "";
       if (dateA !== dateB) return dateB.localeCompare(dateA);
       return a.originalIndex - b.originalIndex;
-    });
+    }
+  );
 
   const total = sorted.length;
   return sorted.map(({ post }, idx) => {
     const number = total - idx;
     const noteNumber = String(number).padStart(2, "0");
     const resolvedSubtitle = post.subtitle || `Studio Notes ${noteNumber}`;
-    return Object.assign({}, post, { noteNumber, resolvedSubtitle });
+    return { ...post, noteNumber, resolvedSubtitle };
   });
-};
+}
+
+export function countPostFigures(body: string | PostBodyBlock[]): number {
+  if (!Array.isArray(body)) return 0;
+  return body.filter(
+    (block): block is PostFigureBlock =>
+      typeof block === "object" && block !== null && block.type === "figure"
+  ).length;
+}

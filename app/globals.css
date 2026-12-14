@@ -16,9 +16,9 @@
   --border-frame: rgba(255, 255, 255, 0.4);
   --border-rule: rgba(255, 255, 255, 0.22);
 
-  --font-serif: "Newsreader", "Times New Roman", Times, Georgia, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: var(--font-newsreader), "Times New Roman", Times, Georgia, serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 /* ==========================================================================
@@ -67,7 +67,7 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1440px;
+  max-width: 960px;
   margin: 0 auto;
 }
 
@@ -211,7 +211,7 @@ body {
 .hero-media img {
   display: block;
   width: 100%;
-  max-width: 780px;
+  max-width: 640px;
   height: auto;
   filter: invert(1) contrast(1.08);
   mix-blend-mode: screen;

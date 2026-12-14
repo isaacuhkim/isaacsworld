@@ -1,0 +1,161 @@
+/**
+ * Film & Book Data Source
+ * -----------------------
+ * Manually edit these arrays to log films, books, and your reading lists.
+ * Use backticks (`...`) for multi-line leads & paragraphs — leave a blank line
+ * between paragraphs and wrap phrases in *asterisks* for italics.
+ *
+ * COPY-PASTE TEMPLATE FOR A NEW FILM / BOOK ENTRY:
+ * {
+ *   id: "entry-slug",
+ *   type: "Book", // "Book" or "Film" (also accepts "Movie")
+ *   title: "Title of Film or Book",
+ *   creator: "Author or Director",
+ *   year: "2024",
+ *   loggedDate: "2026-12",
+ *   rating: "",
+ *   image: "/media/cover/example.png",
+ *   imageAlt: "Cover or film still description",
+ *   caption: "Fig. 01 — Cover / Still · 2024",
+ *   invertImage: false,
+ *   tags: ["Philosophy", "Drama"],
+ *   lead: `
+ *     Opening italic quote, impression, or summary.
+ *   `,
+ *   paragraphs: `
+ *     First paragraph of your thoughts or review.
+ *
+ *     Second paragraph automatically renders with a book-style indent.
+ *   `,
+ *   links: [{ label: "Letterboxd ↗", href: "https://letterboxd.com/" }]
+ * }
+ */
+
+import type { ExternalLink } from "./projects";
+
+export type MediaType = "Book" | "Film" | "Movie";
+
+export interface MediaEntry {
+  id: string;
+  type: MediaType;
+  title: string;
+  creator?: string;
+  year?: string;
+  loggedDate?: string;
+  rating?: string;
+  image?: string;
+  imageAlt?: string;
+  caption?: string;
+  invertImage?: boolean;
+  tags?: string[];
+  lead?: string;
+  paragraphs: string | string[];
+  links?: ExternalLink[];
+}
+
+export interface BookRead {
+  title: string;
+  author: string;
+  yearRead: number;
+  dateRead?: string;
+  note?: string;
+}
+
+export interface BookWantToRead {
+  title: string;
+  author: string;
+  category?: string;
+  note?: string;
+}
+
+export const MOVIES_BOOKS: MediaEntry[] = [
+  {
+    id: "What-is-Enlightenment",
+    type: "Book",
+    title: "An Answer to the Question: 'What is Enlightenment?'",
+    creator: "Immanuel Kant",
+    year: "1784",
+    loggedDate: "2026-12",
+    rating: "",
+    image: "/media/cover/kantshort.png",
+    imageAlt: "What is Enlightenment Cover Page",
+    caption: "Fig. 01 — An Answer to the Question: 'What is Enlightenment?'",
+    invertImage: false,
+    tags: ["Philosophy"],
+    lead: `
+      Let us show that everything evil standing in its way derives from the fact
+      that the political moralist begins where the moral politician rightly ends,
+    `,
+    paragraphs: `
+      Replace this starter book entry in data/movies-books.ts with your own notes,
+      favorite passages, and reflections.
+
+      Like Projects, each entry pairs a sticky cover or film still on the left with
+      long-form editorial notes on the right, separated by hairline rules.
+    `,
+    links: [],
+  },
+  {
+    id: "stalker-1979",
+    type: "Film",
+    title: "Stalker",
+    creator: "Dir. Andrei Tarkovsky",
+    year: "1979",
+    loggedDate: "2026-11",
+    rating: "",
+    image: "",
+    imageAlt: "",
+    caption: "Fig. 02 — Add a film still or poster in /public/media/cover/ when ready",
+    invertImage: false,
+    tags: ["Cinema", "Sci-Fi", "Philosophy"],
+    lead: `
+      Replace this starter film entry in data/movies-books.ts with a movie you watched
+      recently—notes on pacing, cinematography, or ideas that lingered.
+    `,
+    paragraphs: `
+      Entries without an image render a quiet typographic frame on the left so you
+      can log films and books immediately and drop in posters or stills whenever you like.
+
+      Use the All / Films / Books text filter at the top of the page to browse
+      everything together or view one medium at a time.
+    `,
+    links: [],
+  },
+];
+
+/**
+ * Books Read (2026 onward)
+ * Entries with yearRead < 2026 are automatically excluded in the popup.
+ */
+export const BOOKS_READ: BookRead[] = [
+  { title: "What Is Enlightenment?", author: "Immanuel Kant", yearRead: 2026, dateRead: "", note: "" },
+  { title: "On Suicide", author: "David Hume", yearRead: 2026, dateRead: "", note: "" },
+  { title: "No Longer Human", author: "Osamu Dazai", yearRead: 2026, dateRead: "", note: "" },
+  { title: "The Theory of Light and Matter", author: "Andrew Porter", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Meditations", author: "Marcus Aurelius", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Too Late to Awaken", author: "Slavoj Žižek", yearRead: 2026, dateRead: "", note: "" },
+  { title: "The Sailor Who Fell from Grace with the Sea", author: "Yukio Mishima", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Love in Exile", author: "Shon Faye", yearRead: 2026, dateRead: "", note: "" },
+  { title: "On Palestine", author: "Noam Chomsky & Ilan Pappé", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Letter to the Father", author: "Franz Kafka", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Breakfast at Tiffany's", author: "Truman Capote", yearRead: 2026, dateRead: "", note: "" },
+  { title: "About Love", author: "Anton Chekhov", yearRead: 2026, dateRead: "", note: "" },
+  { title: "The Communist Manifesto", author: "Karl Marx", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Industrial Society and Its Future", author: "Theodore Kaczynski", yearRead: 2026, dateRead: "", note: "" },
+  { title: "White Nights", author: "Fyodor Dostoevsky", yearRead: 2026, dateRead: "", note: "" },
+  { title: "Lessons in Chemistry", author: "Bonnie Garmus", yearRead: 2026, dateRead: "", note: "" },
+];
+
+/**
+ * Books Wanted to Read (Reading Queue)
+ */
+export const BOOKS_WANT_TO_READ: BookWantToRead[] = [
+  { title: "The Master and Margarita", author: "Mikhail Bulgakov", category: "", note: "" },
+  { title: "A Spy in the House of Love", author: "Anaïs Nin", category: "", note: "" },
+  { title: "Unterm Rad", author: "Hermann Hesse", category: "", note: "" },
+  { title: "Niederungen", author: "Herta Müller", category: "", note: "" },
+  { title: "The Merchant of Venice", author: "William Shakespeare", category: "", note: "" },
+  { title: "The Sublime Object of Ideology", author: "Slavoj Žižek", category: "", note: "" },
+  { title: "Hamlet", author: "William Shakespeare", category: "", note: "" },
+  { title: "Basic Writings of Kant", author: "Immanuel Kant", category: "", note: "" },
+];

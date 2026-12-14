@@ -1,7 +1,21 @@
+# Dependencies & Next.js build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.env*.local
+.DS_Store
+
+# Original reference exports & private local files
 main.html
 style.css
 media/sample1.png
 media/sample2.png
 media/sample3.png
+media/resume.png
+media/Resume___Isaac_Kim.pdf
 resume.png
+readinglist.txt
 .vscode
