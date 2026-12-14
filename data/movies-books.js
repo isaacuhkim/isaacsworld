@@ -72,3 +72,197 @@ window.MOVIES_BOOKS = [
     links: []
   }
 ];
+
+/**
+ * Books Read (2026 onward)
+ * ------------------------
+ * Displayed inside the scrollable "Books Read (2026–)" popup on movies-books.html.
+ * Entries with yearRead < 2026 are automatically filtered out.
+ *
+ * COPY-PASTE TEMPLATE:
+ * {
+ *   title: "Book Title",
+ *   author: "Author Name",
+ *   yearRead: 2026,
+ *   dateRead: "2026-12", // optional (YYYY-MM or Month YYYY)
+ *   note: "Optional one-line note or impression."
+ * }
+ */
+window.BOOKS_READ = [
+  {
+    title: "What Is Enlightenment?",
+    author: "Immanuel Kant",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "On Suicide",
+    author: "David Hume",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "No Longer Human",
+    author: "Osamu Dazai",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "The Theory of Light and Matter",
+    author: "Andrew Porter",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Meditations",
+    author: "Marcus Aurelius",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Too Late to Awaken",
+    author: "Slavoj Žižek",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "The Sailor Who Fell from Grace with the Sea",
+    author: "Yukio Mishima",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Love in Exile",
+    author: "Shon Faye",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "On Palestine",
+    author: "Noam Chomsky & Ilan Pappé",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Letter to the Father",
+    author: "Franz Kafka",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Breakfast at Tiffany's",
+    author: "Truman Capote",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "About Love",
+    author: "Anton Chekhov",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "The Communist Manifesto",
+    author: "Karl Marx",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Industrial Society and Its Future",
+    author: "Theodore Kaczynski",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "White Nights",
+    author: "Fyodor Dostoevsky",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  },
+  {
+    title: "Lessons in Chemistry",
+    author: "Bonnie Garmus",
+    yearRead: 2026,
+    dateRead: "",
+    note: ""
+  }
+];
+
+/**
+ * Books Wanted to Read
+ * --------------------
+ * Displayed inside the scrollable "Want to Read" popup on movies-books.html.
+ *
+ * COPY-PASTE TEMPLATE:
+ * {
+ *   title: "Book Title",
+ *   author: "Author Name",
+ *   category: "Philosophy", // optional genre or topic
+ *   note: "Optional reason it's on your list."
+ * }
+ */
+window.BOOKS_WANT_TO_READ = [
+  {
+    title: "The Master and Margarita",
+    author: "Mikhail Bulgakov",
+    category: "",
+    note: ""
+  },
+  {
+    title: "A Spy in the House of Love",
+    author: "Anaïs Nin",
+    category: "",
+    note: ""
+  },
+  {
+    title: "Unterm Rad",
+    author: "Hermann Hesse",
+    category: "",
+    note: ""
+  },
+  {
+    title: "Niederungen",
+    author: "Herta Müller",
+    category: "",
+    note: ""
+  },
+  {
+    title: "The Merchant of Venice",
+    author: "William Shakespeare",
+    category: "",
+    note: ""
+  },
+  {
+    title: "The Sublime Object of Ideology",
+    author: "Slavoj Žižek",
+    category: "",
+    note: ""
+  },
+  {
+    title: "Hamlet",
+    author: "William Shakespeare",
+    category: "",
+    note: ""
+  },
+  {
+    title: "Basic Writings of Kant",
+    author: "Immanuel Kant",
+    category: "",
+    note: ""
+  }
+];

@@ -130,6 +130,27 @@
 
         <hr class="rule" />
 
+        <!-- Scrollable reading list popups (Books Read since 2026 & Want to Read) -->
+        <div class="filter-bar" role="group" aria-label="Reading lists">
+          <span class="caption meta-label">Reading Lists</span>
+          <div class="filter-options">
+            <button
+              type="button"
+              class="caption meta-link filter-btn reading-trigger"
+              data-reading-open="read"
+              aria-haspopup="dialog"
+            >Books Read (2026–) <span class="reading-count" data-reading-count="read"></span> ↗</button>
+            <button
+              type="button"
+              class="caption meta-link filter-btn reading-trigger"
+              data-reading-open="want"
+              aria-haspopup="dialog"
+            >Want to Read <span class="reading-count" data-reading-count="want"></span> ↗</button>
+          </div>
+        </div>
+
+        <hr class="rule" />
+
         <!-- Dynamic movie & book entries populated from data/movies-books.js -->
         <section id="media-log-list" class="projects-list" aria-label="Movies and books archive">
           <noscript>
@@ -152,6 +173,61 @@
           <hr class="rule" />
         </footer>
       </main>
+    </div>
+  </div>
+
+  <!-- Scrollable editorial popup for Books Read (2026–) & Want to Read -->
+  <div
+    id="reading-modal-backdrop"
+    class="reading-modal-backdrop"
+    hidden
+  >
+    <div
+      id="reading-modal"
+      class="reading-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reading-modal-title"
+    >
+      <header class="reading-modal-header">
+        <div class="reading-modal-top">
+          <span id="reading-modal-eyebrow" class="section-eyebrow reading-modal-eyebrow">Reading Log</span>
+          <button
+            type="button"
+            id="reading-modal-close"
+            class="caption meta-link filter-btn"
+            aria-label="Close reading list"
+          >Close ×</button>
+        </div>
+
+        <div class="reading-modal-title-row">
+          <h2 id="reading-modal-title" class="reading-modal-title">Books Read (2026–)</h2>
+          <span id="reading-modal-total" class="project-meta"></span>
+        </div>
+
+        <div class="reading-modal-tabs" role="tablist" aria-label="Switch reading list">
+          <button
+            type="button"
+            class="caption meta-link filter-btn"
+            role="tab"
+            data-reading-tab="read"
+            aria-selected="false"
+          >Books Read (2026–)</button>
+          <button
+            type="button"
+            class="caption meta-link filter-btn"
+            role="tab"
+            data-reading-tab="want"
+            aria-selected="false"
+          >Want to Read</button>
+        </div>
+      </header>
+
+      <div id="reading-modal-body" class="reading-modal-body" tabindex="0"></div>
+
+      <footer class="reading-modal-footer">
+        <span id="reading-modal-footnote" class="caption meta-label"></span>
+      </footer>
     </div>
   </div>
 </body>

@@ -35,10 +35,10 @@ window.PROJECTS = [
     title: "CleanBucket",
     year: "2025",
     status: "iOS App",
-    image: "",
-    imageAlt: "",
+    image: "./media/logo/trashbucket.png",
+    imageAlt: "Trash bucket emblem for CleanBucket",
     caption: "Fig. 01 — CleanBucket iOS app · 2025",
-    invertImage: false,
+    invertImage: true,
     stack: ["SwiftUI", "Swift", "Python", "Fetch.ai", "Cloudflare", "MongoDB"],
     lead: "An interactive iOS application that makes recycling social by letting users share, discover, and rate short recycling videos.",
     paragraphs: [
@@ -51,14 +51,34 @@ window.PROJECTS = [
     featured: true
   },
   {
+    id: "plain",
+    title: "plain",
+    year: "2025",
+    status: "Desktop App",
+    image: "./media/logo/star.png",
+    imageAlt: "Star emblem for the plain aircraft sizing desktop tool",
+    caption: "Fig. 02 — plain 3D aircraft sizing desktop tool · 2025",
+    invertImage: true,
+    stack: ["Electron", "Three.js", "JavaScript", "MATLAB", "Python", "Tailwind CSS"],
+    lead: "A desktop aircraft sizing and 3D visualization app wrapping University of Michigan's FAST (Future Aircraft Sizing Tool) in an interactive Electron and Three.js interface.",
+    paragraphs: [
+      "Built collaboratively to bring parametric sizing models for conventional and electrified aircraft (based on the AIAA SciTech 2025 FAST framework) out of raw scripts and into a visual desktop environment.",
+      "Pairs a MATLAB and Python computation pipeline with a Vite, Tailwind CSS, and Three.js GLTF viewer for inspecting 3D aircraft configurations such as the Antonov An-178 and twin-turboprop STOL utility aircraft."
+    ],
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/hawonc/plain" }
+    ],
+    featured: true
+  },
+  {
     id: "t4sg-ballet-books",
     title: "Ballet & Books",
     year: "2025",
     status: "Tech for Social Good",
-    image: "",
-    imageAlt: "",
-    caption: "Fig. 02 — Ballet & Books platform (U-M Tech for Social Good) · 2025",
-    invertImage: false,
+    image: "./media/logo/dance.png",
+    imageAlt: "Choreographic notation diagram for Ballet & Books",
+    caption: "Fig. 03 — Ballet & Books platform (U-M Tech for Social Good) · 2025",
+    invertImage: true,
     stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "GraphQL", "AWS EC2"],
     lead: "A web platform built with University of Michigan's Tech for Social Good for Ballet & Books, a nonprofit combining literacy mentorship with dance education.",
     paragraphs: [
@@ -75,10 +95,10 @@ window.PROJECTS = [
     title: "WashtenawWelcome",
     year: "2023–2024",
     status: "Tech for Social Good",
-    image: "",
-    imageAlt: "",
-    caption: "Fig. 03 — WashtenawWelcome resource hub · 2023–2024",
-    invertImage: false,
+    image: "./media/logo/lighthouse.png",
+    imageAlt: "Lighthouse silhouette emblem for WashtenawWelcome",
+    caption: "Fig. 04 — WashtenawWelcome resource hub · 2023–2024",
+    invertImage: true,
     stack: ["React", "HTML", "CSS", "JavaScript", "WCAG Accessibility"],
     lead: "A central resource hub for local immigrant families, international, out-of-state, and first-generation students navigating life in Washtenaw County.",
     paragraphs: [
@@ -92,34 +112,14 @@ window.PROJECTS = [
     featured: true
   },
   {
-    id: "plain",
-    title: "plain",
-    year: "2025",
-    status: "Desktop App",
-    image: "",
-    imageAlt: "",
-    caption: "Fig. 04 — plain 3D aircraft sizing desktop tool · 2025",
-    invertImage: false,
-    stack: ["Electron", "Three.js", "JavaScript", "MATLAB", "Python", "Tailwind CSS"],
-    lead: "A desktop aircraft sizing and 3D visualization app wrapping University of Michigan's FAST (Future Aircraft Sizing Tool) in an interactive Electron and Three.js interface.",
-    paragraphs: [
-      "Built collaboratively to bring parametric sizing models for conventional and electrified aircraft (based on the AIAA SciTech 2025 FAST framework) out of raw scripts and into a visual desktop environment.",
-      "Pairs a MATLAB and Python computation pipeline with a Vite, Tailwind CSS, and Three.js GLTF viewer for inspecting 3D aircraft configurations such as the Antonov An-178 and twin-turboprop STOL utility aircraft."
-    ],
-    links: [
-      { label: "GitHub ↗", href: "https://github.com/hawonc/plain" }
-    ],
-    featured: false
-  },
-  {
     id: "unsicher",
     title: "Unsicher",
     year: "2024",
     status: "SpartanHack",
-    image: "",
-    imageAlt: "",
+    image: "./media/logo/panorama.png",
+    imageAlt: "Radiating panorama emblem for Unsicher",
     caption: "Fig. 05 — Unsicher counterparty safety check · 2024",
-    invertImage: false,
+    invertImage: true,
     stack: ["Node.js", "JavaScript", "Python", "OpenAI API", "Google Cloud", "SQL", "HTML/CSS"],
     lead: "A web application built at SpartanHack to help people vet online counterparties—such as marketplace buyers and sellers—before meeting or transacting.",
     paragraphs: [
