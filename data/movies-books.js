@@ -52,18 +52,13 @@ window.MOVIES_BOOKS = [
     invertImage: false,
     tags: ["Philosophy"],
     lead: `
-      Let us show that everything evil standing in its way derives from the fact
-      that the political moralist begins where the moral politician rightly ends,
-      and that since he thus subordinates principles to the goal (putting the cart before the horse), he defeats
-      his own purpose of bringing politics into agreement with
-      morality.
+      Let us show that everything evil standing in its way derives from the fact that the political moralist begins where the
+      moral politician rightly ends, and that since he thus subordinates principles to the goal (putting the cart before the horse), he defeats his own purpose of bringing politics into agreement with morality.
     `,
     paragraphs: `
-      Replace this starter book entry in data/movies-books.js with your own notes,
-      favorite passages, and reflections.
+      The book covers Kant's notable essays like What is Enlightenment, Perpetual Peace, Is the Human Race Continually Improving, and Conjectures on the Beginning of Human History. The book was a good introduction to Kant for my journey from Greek stocism to German Idealism. After learning a little bit more about Hume's skepticism, it is a nice break from feeling the need to deconstructing old philosophical thoughts.  
 
-      Like Projects, each entry pairs a sticky cover or film still on the left with
-      long-form editorial notes on the right, separated by hairline rules.
+      I found the point on the Republic and the moral politics fairly convincing, while I found revolution being discouraged somewhat dubious (e.g., slave revolts in the US, Ghetto Uprising, etc). "Public" use of reason is requisit for finding and implementing the truth, guided by the "Providence." In the age of disinformation and censorship, however, I wonder if such public debate among the citizens can properly function with their edited "experience." Though discouraged, our own "instinct" is also affected by the acts of passion to do good.
     `,
     links: []
   }
