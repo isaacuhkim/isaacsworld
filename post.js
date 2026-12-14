@@ -8,6 +8,39 @@
   const navEl = document.getElementById("post-pager");
   if (!articleEl) return;
 
+  if (window.THOUGHTS_VAULTED === true) {
+    document.title = "Thoughts Vaulted — Isaac Kim";
+    const vaulted = document.createElement("div");
+    vaulted.className = "vault-placard vault-placard--standalone";
+
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "section-eyebrow vault-eyebrow";
+    eyebrow.textContent = "WIP · Thoughts Vaulted";
+
+    const h1 = document.createElement("h1");
+    h1.className = "vault-title";
+    h1.textContent = "Currently between thoughts.";
+
+    const p = document.createElement("p");
+    p.className = "vault-copy";
+    const em = document.createElement("em");
+    em.textContent =
+      "Nothing published here yet—the vault opens once a draft survives its second reading.";
+    p.appendChild(em);
+
+    const back = document.createElement("a");
+    back.className = "caption meta-link";
+    back.href = "./index.html";
+    back.textContent = "← Back to Front Page";
+
+    vaulted.appendChild(eyebrow);
+    vaulted.appendChild(h1);
+    vaulted.appendChild(p);
+    vaulted.appendChild(back);
+    articleEl.appendChild(vaulted);
+    return;
+  }
+
   const posts =
     typeof window.getOrderedPosts === "function"
       ? window.getOrderedPosts()

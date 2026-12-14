@@ -6,6 +6,23 @@
   const container = document.getElementById("blog-list");
   if (!container) return;
 
+  const stage = document.getElementById("thoughts-vault-stage");
+  const underlay = document.getElementById("thoughts-vault-underlay");
+  const cover = document.getElementById("thoughts-vault-cover");
+  const isVaulted = window.THOUGHTS_VAULTED === true;
+
+  if (stage && underlay && cover) {
+    stage.classList.toggle("is-vaulted", isVaulted);
+    cover.hidden = !isVaulted;
+    if (isVaulted) {
+      underlay.setAttribute("aria-hidden", "true");
+      underlay.setAttribute("inert", "");
+    } else {
+      underlay.removeAttribute("aria-hidden");
+      underlay.removeAttribute("inert");
+    }
+  }
+
   const posts =
     typeof window.getOrderedPosts === "function"
       ? window.getOrderedPosts()

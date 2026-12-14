@@ -54,6 +54,9 @@
  * }
  */
 
+// Set to `false` when you're ready to un-vault the Thoughts page & individual posts.
+window.THOUGHTS_VAULTED = true;
+
 window.POSTS = [
   {
     id: "on-cognition-and-the-spiral",

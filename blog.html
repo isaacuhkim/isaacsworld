@@ -96,21 +96,45 @@
           <hr class="rule" />
         </header>
 
-        <!-- Centered display title band -->
-        <section class="display-hero" aria-label="Page title">
-          <h1 class="display-title">Thoughts</h1>
-        </section>
+        <!-- Vaulted Thoughts stage (toggle window.THOUGHTS_VAULTED in data/posts.js) -->
+        <div id="thoughts-vault-stage" class="vault-stage is-vaulted">
+          <div id="thoughts-vault-underlay" class="vault-underlay" aria-hidden="true">
+            <!-- Centered display title band -->
+            <section class="display-hero" aria-label="Page title">
+              <h1 class="display-title">Thoughts</h1>
+            </section>
 
-        <hr class="rule" />
+            <hr class="rule" />
 
-        <!-- Text-only post index populated from data/posts.js -->
-        <section id="blog-list" class="blog-list" aria-label="Posts">
-          <noscript>
-            <p class="caption projects-empty">
-              Enable JavaScript to view the posts from data/posts.js.
-            </p>
-          </noscript>
-        </section>
+            <!-- Text-only post index populated from data/posts.js -->
+            <section id="blog-list" class="blog-list" aria-label="Posts">
+              <noscript>
+                <p class="caption projects-empty">
+                  Enable JavaScript to view the posts from data/posts.js.
+                </p>
+              </noscript>
+            </section>
+          </div>
+
+          <div
+            id="thoughts-vault-cover"
+            class="vault-cover"
+            role="status"
+            aria-label="Thoughts section is currently vaulted"
+          >
+            <div class="vault-placard">
+              <span class="section-eyebrow vault-eyebrow">WIP · Thoughts Vaulted</span>
+              <h1 class="vault-title">Currently between thoughts.</h1>
+              <p class="vault-copy">
+                <em>Nothing published here yet—the vault opens once a draft survives its second reading.</em>
+              </p>
+              <div class="vault-links">
+                <a class="caption meta-link" href="./projects.html">Projects →</a>
+                <a class="caption meta-link" href="./movies-books.html">Film / Book →</a>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <!-- Shared colophon footer -->
         <footer class="site-footer">
