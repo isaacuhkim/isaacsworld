@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ResumeModalTrigger } from "@/components/ResumeModalTrigger";
 
 export const metadata: Metadata = {
   title: "About Me",
@@ -59,6 +60,7 @@ export default function AboutPage() {
               <dt className="caption meta-label">Languages</dt>
               <dd className="caption profile-fact-val">English, Korean, German</dd>
             </div>
+            <ResumeModalTrigger />
           </dl>
         </article>
 

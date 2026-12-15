@@ -95,32 +95,6 @@ export const MOVIES_BOOKS: MediaEntry[] = [
     `,
     links: [],
   },
-  {
-    id: "stalker-1979",
-    type: "Film",
-    title: "Stalker",
-    creator: "Dir. Andrei Tarkovsky",
-    year: "1979",
-    loggedDate: "2026-11",
-    rating: "",
-    image: "",
-    imageAlt: "",
-    caption: "Fig. 02 — Add a film still or poster in /public/media/cover/ when ready",
-    invertImage: false,
-    tags: ["Cinema", "Sci-Fi", "Philosophy"],
-    lead: `
-      Replace this starter film entry in data/movies-books.ts with a movie you watched
-      recently—notes on pacing, cinematography, or ideas that lingered.
-    `,
-    paragraphs: `
-      Entries without an image render a quiet typographic frame on the left so you
-      can log films and books immediately and drop in posters or stills whenever you like.
-
-      Use the All / Films / Books text filter at the top of the page to browse
-      everything together or view one medium at a time.
-    `,
-    links: [],
-  },
 ];
 
 /**

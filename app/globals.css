@@ -736,6 +736,43 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   Resume PDF Popup Viewer (extends reading-modal)
+   ========================================================================== */
+.resume-modal {
+  max-width: 880px;
+  height: min(88vh, 920px);
+  max-height: 92vh;
+}
+
+.resume-fact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+}
+
+.resume-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+
+.resume-modal-body {
+  flex: 1;
+  min-height: 0;
+  background-color: #151517;
+  display: flex;
+}
+
+.resume-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ==========================================================================
    Blog / Thoughts Index — Image-Free Editorial List
    ========================================================================== */
 .blog-list {
