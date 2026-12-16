@@ -68,6 +68,13 @@ export interface BookWantToRead {
   note?: string;
 }
 
+export interface BookCurrentlyReading {
+  title: string;
+  author: string;
+  startedDate?: string;
+  note?: string;
+}
+
 export const MOVIES_BOOKS: MediaEntry[] = [
   {
     id: "What-is-Enlightenment",
@@ -91,6 +98,33 @@ export const MOVIES_BOOKS: MediaEntry[] = [
       I found the point on the Republic and the moral politics fairly convincing, while I found revolution being discouraged somewhat dubious (e.g., slave revolts in the US, Ghetto Uprising, etc). "Public" use of reason is requisit for finding and implementing the truth, guided by the "Providence." In the age of disinformation and censorship, however, I wonder if such public debate among the citizens can properly function with their edited "experience." Though discouraged, our own "instinct" is also affected by the acts of passion to do good.
     `,
     links: [],
+  },
+];
+
+/**
+ * Currently Reading
+ * Shown inline on /film-book right below Reading Lists.
+ *
+ * COPY-PASTE TEMPLATE:
+ * {
+ *   title: "Book Title",
+ *   author: "Author Name",
+ *   startedDate: "2026-12", // optional
+ *   note: "Optional short impression." // optional
+ * }
+ */
+export const CURRENTLY_READING: BookCurrentlyReading[] = [
+  {
+    title: "MAGNIFICA HUMANITAS",
+    author: "POPE LEO XIV",
+    startedDate: "",
+    note: "",
+  },
+  {
+    title: "Hamlet",
+    author: "William Shakespeare",
+    startedDate: "",
+    note: "",
   },
 ];
 

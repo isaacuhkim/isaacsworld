@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { FilmBookClient } from "@/components/FilmBookClient";
-import { BOOKS_READ, BOOKS_WANT_TO_READ, MOVIES_BOOKS } from "@/data/movies-books";
+import {
+  BOOKS_READ,
+  BOOKS_WANT_TO_READ,
+  CURRENTLY_READING,
+  MOVIES_BOOKS,
+} from "@/data/movies-books";
 
 export const metadata: Metadata = {
   title: "Film / Book",
@@ -18,6 +23,7 @@ export default function FilmBookPage() {
 
       <FilmBookClient
         entries={MOVIES_BOOKS}
+        currentlyReading={CURRENTLY_READING}
         booksRead={BOOKS_READ}
         booksWant={BOOKS_WANT_TO_READ}
       />

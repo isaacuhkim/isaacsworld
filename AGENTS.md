@@ -66,7 +66,7 @@ All site content is edited manually in TypeScript modules under `data/` (no user
 - **`data/projects.ts`**: `PROJECTS: Project[]`
 - **`data/posts.ts`**: `THOUGHTS_VAULTED`, `POSTS: Post[]`, and `getOrderedPosts()`
   - **Automatic Studio Notes numbering**: `getOrderedPosts()` sorts newest-first by `date` (`YYYY-MM-DD`) and assigns `01` to the oldest post and `N` to the newest (`Studio Notes 01`, `02`, …). Omit `subtitle` unless intentionally overriding.
-- **`data/movies-books.ts`**: `MOVIES_BOOKS: MediaEntry[]`, `BOOKS_READ: BookRead[]`, `BOOKS_WANT_TO_READ: BookWantToRead[]`
+- **`data/movies-books.ts`**: `MOVIES_BOOKS: MediaEntry[]`, `CURRENTLY_READING: BookCurrentlyReading[]`, `BOOKS_READ: BookRead[]`, `BOOKS_WANT_TO_READ: BookWantToRead[]`
 - **Multi-line Prose Syntax** (`lib/prose.ts` + `components/FormattedProse.tsx`):
   - Write `lead`, `paragraphs`, `excerpt`, `preview`, and `body` using backtick template literals (`` `...` ``).
   - Blank lines split into separate paragraphs (subsequent paragraphs auto-indent); single line-wraps inside a paragraph collapse cleanly into spaces.

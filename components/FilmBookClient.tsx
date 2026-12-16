@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
-import type { BookRead, BookWantToRead, MediaEntry } from "@/data/movies-books";
+import type {
+  BookCurrentlyReading,
+  BookRead,
+  BookWantToRead,
+  MediaEntry,
+} from "@/data/movies-books";
 import { splitParagraphs } from "@/lib/prose";
 import { FormattedText } from "./FormattedProse";
 
@@ -13,11 +18,17 @@ const MIN_READ_YEAR = 2026;
 
 interface FilmBookClientProps {
   entries: MediaEntry[];
+  currentlyReading: BookCurrentlyReading[];
   booksRead: BookRead[];
   booksWant: BookWantToRead[];
 }
 
-export function FilmBookClient({ entries, booksRead, booksWant }: FilmBookClientProps) {
+export function FilmBookClient({
+  entries,
+  currentlyReading,
+  booksRead,
+  booksWant,
+}: FilmBookClientProps) {
   const [filter, setFilter] = useState<MediumFilter>("all");
   const [modalTab, setModalTab] = useState<ReadingModalTab | null>(null);
 
@@ -139,6 +150,35 @@ export function FilmBookClient({ entries, booksRead, booksWant }: FilmBookClient
           >
             Want to Read <span className="reading-count">({booksWant.length})</span> ↗
           </button>
+        </div>
+      </div>
+
+      <hr className="rule" />
+
+      {/* Inline Currently Reading strip */}
+      <div className="filter-bar currently-reading-bar" aria-label="Currently reading">
+        <span className="caption meta-label">Currently Reading</span>
+        <div className="currently-reading-list">
+          {currentlyReading.length === 0 ? (
+            <span className="currently-reading-empty">Between books.</span>
+          ) : (
+            currentlyReading.map((book, idx) => (
+              <div key={`${book.title}-${idx}`} className="currently-reading-item">
+                <div className="currently-reading-line">
+                  <em className="currently-reading-title">{book.title}</em>
+                  {book.author && (
+                    <span className="caption currently-reading-author">
+                      {`— ${book.author}`}
+                    </span>
+                  )}
+                  {book.startedDate && (
+                    <span className="currently-reading-meta">{`since ${book.startedDate}`}</span>
+                  )}
+                </div>
+                {book.note && <p className="currently-reading-note">{book.note}</p>}
+              </div>
+            ))
+          )}
         </div>
       </div>
 
