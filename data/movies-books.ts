@@ -115,14 +115,14 @@ export const MOVIES_BOOKS: MediaEntry[] = [
  */
 export const CURRENTLY_READING: BookCurrentlyReading[] = [
   {
-    title: "MAGNIFICA HUMANITAS",
-    author: "POPE LEO XIV",
+    title: "Hamlet",
+    author: "William Shakespeare",
     startedDate: "",
     note: "",
   },
   {
-    title: "Hamlet",
-    author: "William Shakespeare",
+    title: "(re)programming - Strategies for Self-Renewal",
+    author: "Marta Peirano",
     startedDate: "",
     note: "",
   },
@@ -133,6 +133,7 @@ export const CURRENTLY_READING: BookCurrentlyReading[] = [
  * Entries with yearRead < 2026 are automatically excluded in the popup.
  */
 export const BOOKS_READ: BookRead[] = [
+  { title: "MAGNIFICA HUMANITAS?", author: "POPE LEO XIV", yearRead: 2026, dateRead: "", note: "" },
   { title: "What Is Enlightenment?", author: "Immanuel Kant", yearRead: 2026, dateRead: "", note: "" },
   { title: "On Suicide", author: "David Hume", yearRead: 2026, dateRead: "", note: "" },
   { title: "No Longer Human", author: "Osamu Dazai", yearRead: 2026, dateRead: "", note: "" },
@@ -153,6 +154,7 @@ export const BOOKS_READ: BookRead[] = [
 
 /**
  * Books Wanted to Read (Reading Queue)
+ * { title: "", author: "", category: "", note: "" },
  */
 export const BOOKS_WANT_TO_READ: BookWantToRead[] = [
   { title: "The Master and Margarita", author: "Mikhail Bulgakov", category: "", note: "" },
@@ -161,6 +163,12 @@ export const BOOKS_WANT_TO_READ: BookWantToRead[] = [
   { title: "Niederungen", author: "Herta Müller", category: "", note: "" },
   { title: "The Merchant of Venice", author: "William Shakespeare", category: "", note: "" },
   { title: "The Sublime Object of Ideology", author: "Slavoj Žižek", category: "", note: "" },
-  { title: "Hamlet", author: "William Shakespeare", category: "", note: "" },
   { title: "Basic Writings of Kant", author: "Immanuel Kant", category: "", note: "" },
+  { title: "Perfection", author: "Vincenzo Latronico", category: "", note: "" },
+  { title: "Small Boat", author: "Vincent Delacroix", category: "", note: "" },
+  { title: "Stoner", author: "John Williams", category: "", note: "" },
+  { title: "Society of the Spectacle", author: "Guy Debord", category: "", note: "" },
+  { title: "Technological Slavery", author: "Theodore Kaczynski", category: "", note: "" },
+  { title: "In Praise of the Shadows", author: "Junichiro Tanizaki", category: "", note: "" },
 ];
+
